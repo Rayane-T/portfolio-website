@@ -6,8 +6,7 @@
   --muted: #6b6a66;
   --rule: #e4e2dc;
   --link: #1f4e8c;
-  --ball: #e2492f;
-  --ball-dark: #b8321c;
+  --accent: #c8371d;
   color-scheme: light dark;
 }
 
@@ -18,8 +17,7 @@
     --muted: #9c9a94;
     --rule: #2e2d2a;
     --link: #8db4ec;
-    --ball: #f0603f;
-    --ball-dark: #c0412a;
+    --accent: #f0694b;
   }
 }
 
@@ -75,12 +73,6 @@ a:focus-visible,
   max-width: 720px;
   margin: 0 auto;
   padding: 72px 24px 96px;
-}
-
-/* inline elements the ball bounces on need a box to wobble */
-h1 span[data-solid],
-h2 span[data-solid] {
-  display: inline-block;
 }
 
 /* header */
@@ -240,82 +232,49 @@ p {
   color: var(--text);
 }
 
-/* the ball */
-.ball {
-  --r: 18px;
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  z-index: 50;
-  cursor: grab;
+/* Fig. 1 */
+.fig {
+  margin: 0 0 8px;
+}
+
+.fig-canvas {
+  display: block;
+  width: 100%;
+  height: 230px;
+  cursor: crosshair;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  will-change: transform;
-  transform: translate(-200px, -200px);
+  border-top: 1px solid var(--rule);
 }
 
-.ball.is-held {
-  cursor: grabbing;
+.fig-caption {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
-.ball-face {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #ff9b80 0, var(--ball) 42%, var(--ball-dark) 100%);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+.fig-status {
+  display: block;
+  min-height: 3em;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
 }
 
-.eye {
-  position: absolute;
-  top: 30%;
-  width: 30%;
-  height: 30%;
-  border-radius: 50%;
-  background: #fff;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+.fig-note .linklike {
+  font-size: inherit;
 }
 
-.eye:first-child {
-  left: 18%;
+.width-pick {
+  font-variant-numeric: tabular-nums;
 }
 
-.eye:last-child {
-  right: 18%;
-}
-
-.pupil {
-  width: 50%;
-  height: 50%;
-  border-radius: 50%;
-  background: #1d1d1b;
-}
-
-/* after a hard hit the eyes squeeze shut: > < */
-.ball.is-wincing .eye {
-  background: transparent;
-  overflow: visible;
-}
-
-.ball.is-wincing .pupil {
-  width: 100%;
-  height: 2px;
-  border-radius: 1px;
-  background: #1d1d1b;
-  transform: none !important;
-}
-
-.ball.is-wincing .eye:first-child .pupil {
-  rotate: 25deg;
-}
-
-.ball.is-wincing .eye:last-child .pupil {
-  rotate: -25deg;
+.width-pick.is-on {
+  color: var(--text);
+  font-weight: 600;
 }
 
 @media (max-width: 600px) {
@@ -351,10 +310,14 @@ p {
   .bucket {
     columns: 1;
   }
+
+  .fig-canvas {
+    height: 190px;
+  }
 }
 
 @media print {
-  .ball {
+  .fig {
     display: none;
   }
 }
