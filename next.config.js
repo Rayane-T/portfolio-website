@@ -1,7 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Lets several local dev servers run side by side; defaults to .next.
-  distDir: process.env.NEXT_DIST_DIR || ".next",
   async redirects() {
     // Old multi-page routes now live as sections of the single-page profile.
     const to = (section) => `/#${section}`;

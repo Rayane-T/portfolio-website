@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import FieldCanvas from "../src/components/FieldCanvas";
-import StyleSwitcher from "../src/components/StyleSwitcher";
 import { Navbar, Footer } from "../src/components/Layout";
 import { projectCards, workCards, leadershipCards } from "../src/data/cards";
 import { certifications, education, interests, pastimes, projectAreas } from "../src/data/profile";
@@ -299,7 +298,6 @@ export default function Home({ isDarkMode, toggleDarkMode }) {
       </main>
 
       <Footer />
-      <StyleSwitcher />
     </>
   );
 }
