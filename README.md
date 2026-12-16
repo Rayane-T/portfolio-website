@@ -1,20 +1,12 @@
-## Portfolio V1.2
+## Portfolio — dark physics lab direction
 
-## TODO : 
+Next.js site for Rayane Tayache, styled as a researcher profile.
 
-- Blog Page
-- Improve Mobile UI/UX
-- (Optionnal) re-think a project showcase page
+- Hero: a damped spring lattice (`src/components/FieldCanvas.jsx`) that bends toward the cursor like a gravitational well. Click emits a radial pulse. When idle, a probe drifts on a Lissajous path. Pauses off-screen and respects `prefers-reduced-motion`.
+- Content lives in `src/data/cards.js` (projects, experience, leadership) and `src/data/profile.js` (links, education, research, certifications, bucket list).
+- CV link: `src/config/links.js`.
 
-## DONE :
-
-- (Optionnal) Dark Mode 
-
-
-## Portfolio V1.0
-
-### Problems :
-
-- Footer that is moving with the length of the window
-- Website changing with the display size
-- GH and Linkedin not loading with the cards below them
+```
+npm install
+npm run dev
+```

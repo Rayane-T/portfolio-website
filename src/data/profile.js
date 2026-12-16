@@ -1,0 +1,128 @@
+// Everything on the site comes from the content of the previous version.
+
+export const links = {
+  github: "https://github.com/Rayane-T",
+  linkedin: "https://www.linkedin.com/in/rayanetayache/",
+  instagram: "https://www.instagram.com/flemzzer/",
+  medium: "https://medium.com/@rayane.tayache",
+  calendly: "https://calendly.com/rayane-tayache/30min",
+  icube: "https://icube.unistra.fr",
+  unistra: "https://en.unistra.fr/",
+};
+
+export const interests = [
+  "Natural Language Processing",
+  "Time Series Forecasting",
+  "Financial Markets",
+];
+
+export const education = [
+  {
+    degree: "MSc, Data Science",
+    year: "'27",
+    school: "University of Strasbourg",
+    note: "Graduating June 2027",
+  },
+  {
+    degree: "BSc, Computer Science",
+    year: "'25",
+    school: "University of Strasbourg",
+    note: "Semester exchange at IIT Bombay",
+  },
+];
+
+export const research = [
+  {
+    id: "R1",
+    title: "Early Text Classification",
+    role: "Research Project",
+    org: "ICube Laboratory",
+    href: "https://icube.unistra.fr",
+    period: "Jan 2026 – May 2026",
+    tags: ["NLP", "Machine Learning", "Research", "Python3"],
+  },
+  {
+    id: "R2",
+    title: "3D Human Body Reconstruction for Real-Time Clothed Animation",
+    role: "ML Research Intern",
+    org: "CNRS, National Centre for Scientific Research",
+    period: "May 2023 – Jul 2023",
+    tags: ["ML", "Computer Graphics", "Python3", "PyTorch"],
+  },
+];
+
+export const certifications = [
+  { name: "TOEIC (ETS)", level: "C1 level equivalent", score: "955/990" },
+];
+
+export const bucketList = {
+  progress: "4.25/65",
+  asOf: "Apr 8, 2023",
+  items: [
+    ["✓", "Live in another country"],
+    ["✗", "Live on an island"],
+    ["✗", "Ride a horse in Mongolia"],
+    ["✗", "Atteign Body Prime"],
+    ["✗", "Surf in Hawaii"],
+    ["✗", "Scuba dive"],
+    ["✗", "Run a marathon"],
+    ["✗", "Do a Ö till ö"],
+    ["✗", "Do an Iron Man"],
+    ["✗", "Do a Norsemen"],
+    ["✗", "Swim ten kilometers"],
+    ["✓", "Be in a submarine"],
+    ["✗", "Launch a hackathon"],
+    ["✓", "Go on a trip overseas with friends"],
+    ["✗", "Become a parent"],
+    ["✗", "Learn Russian, Mandarin Chinese, Spanish and German (~25% done)"],
+    ["✗", "Start a company"],
+    ["✗", "Get a PhD (in CS, Neuroscience, or Psychology)"],
+    ["✗", "Teach a university course"],
+    ["✗", "Read 1000 books (~3% done)"],
+    ["✗", "Spend at least a month in Western Africa"],
+    ["✗", "Hitchhike across Africa"],
+    ["✗", "Travel Eastern Europe"],
+    ["✗", "Travel across India"],
+    ["✗", "Do stand-up"],
+    ["✗", "Zero gravity"],
+    ["✗", "Learn to play a music instrument"],
+    ["✗", "Learn to salsa"],
+    ["✗", "See auroras"],
+    ["✗", "Camp in a desert"],
+    ["✗", "Sleep outside on the beach, under the sky"],
+    ["✓", "Sleep in a castle"],
+    ["✓", "Take a walk in the rain"],
+    ["✗", "Create my own programming language"],
+    ["✗", "Visit 100 countries (~8% done)"],
+    ["✗", "Visit Sicily"],
+    ["✗", "Visit Tokyo"],
+    ["✗", "Visit Nordic countries"],
+    ["✗", "Travel across south america"],
+    ["✗", "Stay with an Amazonian tribe"],
+    ["✗", "Visit Mecca"],
+    ["✗", "See Kashmir"],
+    ["✗", "Travel around Eastern Europe"],
+    ["✗", "Eat sushi in Japan"],
+    ["✗", "Drink vodka in Russia"],
+    ["✗", "Sail around the Caribbean"],
+    ["✗", "Visit South Omo valley, Ethiopia"],
+    ["✗", "Go to South Pole or North Pole"],
+    ["✗", "Climb Great Pyramid of Giza, Egypt"],
+    ["✗", "Climb Great wall, China"],
+    ["✗", "Hike Mont Blanc"],
+    ["✗", "Hike to Everest base camp"],
+    ["✗", "Reed Dance, Swaziland"],
+    ["✗", "Ramadan in Morocco"],
+    ["✗", "Carnival in Brazil"],
+    ["✗", "Watch a Broadway show in New York"],
+    ["✗", "Pashut Festival, Israel"],
+    ["✗", "Laos new year"],
+    ["✗", "Watch bullfight in Spain"],
+    ["✗", "Speak at TEDx"],
+    ["✓", "See a comet"],
+    ["✗", "Meet Dalai Lama"],
+    ["~", "Be awesome"],
+    ["~", "Be kind"],
+    ["~", "Succeed life"],
+  ],
+};
