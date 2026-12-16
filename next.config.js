@@ -1,14 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
+    // The site is a single academic page now; old section routes point to their anchors.
     return [
-      { source: "/Projects", destination: "/projects", permanent: true },
-      { source: "/Work", destination: "/work", permanent: true },
-      { source: "/Resume", destination: "/resume", permanent: true },
-      { source: "/Leadership", destination: "/leadership", permanent: true },
-      { source: "/BucketList", destination: "/bucketlist", permanent: true },
-      { source: "/Blog", destination: "/blog", permanent: true },
-      { source: "/Travel", destination: "/travel", permanent: true },
+      // (route matching is case-insensitive, so /Projects etc. are covered too)
+      { source: "/projects", destination: "/#projects", permanent: true },
+      { source: "/work", destination: "/#experience", permanent: true },
+      { source: "/leadership", destination: "/#service", permanent: true },
+      { source: "/:p(resume|blog|travel)", destination: "/", permanent: false },
     ];
   },
 };
