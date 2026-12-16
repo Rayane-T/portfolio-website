@@ -1,0 +1,168 @@
+/* Self-attention arcs over the About Me paragraphs. */
+
+.attnFigure {
+  margin: 0;
+}
+
+.attn {
+  position: relative;
+}
+
+.attn p {
+  position: relative;
+  z-index: 1;
+}
+
+.attnSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tok {
+  --w: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px transparent;
+  background: color-mix(in srgb, var(--accent-color) calc(var(--w) * 30%), transparent);
+  transition: background-color 180ms ease;
+  cursor: default;
+}
+
+.tokActive {
+  background: none;
+  box-shadow: inset 0 -1.5px 0 var(--accent-color);
+  color: var(--accent-color);
+}
+
+.arc {
+  fill: none;
+  stroke: var(--accent-color);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 420ms cubic-bezier(0.3, 0.7, 0.3, 1) var(--d, 0ms) forwards;
+}
+
+.arcEnd {
+  fill: var(--accent-color);
+  opacity: 0;
+  animation: appear 200ms ease calc(var(--d, 0ms) + 300ms) forwards;
+}
+
+.arcLabel {
+  font-size: 10.5px;
+  font-style: italic;
+  fill: var(--accent-color);
+  paint-order: stroke;
+  stroke: var(--primary-color);
+  stroke-width: 3px;
+  opacity: 0;
+  animation: appear 200ms ease calc(var(--d, 0ms) + 300ms) forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc,
+  .arcEnd,
+  .arcLabel {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .tok {
+    transition: none;
+  }
+}
+
+.attnCaption {
+  max-width: 1000px;
+  margin: 12px auto 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-color);
+  font-style: italic;
+}
+
+.attnCaption b {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.attnCaption a {
+  font-style: italic;
+}
+
+.headBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-style: italic;
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+.headBtn:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.headBtn[aria-pressed="true"] {
+  color: var(--secondary-color);
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-color);
+  text-underline-offset: 3px;
+}
+
+.touchHint {
+  display: none;
+}
+
+@media (hover: none) {
+  .hoverHint {
+    display: none;
+  }
+  .touchHint {
+    display: inline;
+  }
+}
+
+@media (max-width: 1250px) {
+  .attnCaption {
+    max-width: 90%;
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .attnCaption {
+    max-width: 100%;
+    margin: 4px 0 0;
+  }
+}
+
+.readout {
+  color: var(--secondary-color);
+}
+
+
+.attnCaption a {
+  color: var(--accent-color);
+}

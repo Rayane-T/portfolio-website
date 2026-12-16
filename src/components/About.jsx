@@ -12,6 +12,7 @@ import { FaDownload } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
 import { RESUME_URL } from "../config/links";
 import { openContactEmail } from "../utils/contact";
+import AttentionParagraphs from "./AttentionParagraphs";
 
 export default function Hero(){
 
@@ -59,22 +60,7 @@ export default function Hero(){
                     <p className="t">
                       About Me
                     </p>
-                    <p className="hero--fp">
-                      Hey, my name is <span className="name">Rayane Tayache</span> and I’m a first year Master student in Data Science at{' '}
-                      <a href="https://en.unistra.fr/" className="a-about">
-                        University of Strasbourg
-                      </a>{' '}
-                      , planning on graduating by June 2027. Outside of school, I enjoy running 10k's, alpine & cross-country skiing and playing chess.
-
-
-                    </p>
-                    <p className="hero--fp">
-                      I'm currently working on Early Text Classification at ICube Laboratory until May 2026 and I previously interned as a ML Researcher at the CNRS and completed a semester exchange
-                      at the Indian Institute of Technology, Bombay. I'm open to chat about research, internship and fellowship opportunities for 2026.
-                    </p>
-                    <p className="hero--sp">
-                    I love talking about game theory applications, Books and about food options in the Kyoto area, I am also a sucker for all sorts of adventurous activities recommendation. - So feel free to hit me up via email or set-up some time in my schedule by clicking the calendar below!
-                    </p>
+                    <AttentionParagraphs />
                     <div className="hero--button">
                     <a href={RESUME_URL} target="_blank" rel="noreferrer" className="download-button">
                       <FaDownload className="download-icon" /> Download CV
