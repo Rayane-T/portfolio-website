@@ -1,0 +1,315 @@
+.page {
+  --bg: #fdfcf9;
+  --ink: #1d1d1b;
+  --muted: #6b6a64;
+  --rule: #e4e1d8;
+  --link: #1f4e9c;
+  --moon: #1d1d1b;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+:global([data-theme="dark"]) .page {
+  --bg: #161614;
+  --ink: #e9e7e1;
+  --muted: #9d9b93;
+  --rule: #2e2d29;
+  --link: #8db4f0;
+  --moon: #f1eee6;
+}
+
+.page,
+.page * {
+  font-family: var(--font-serif), Charter, "Iowan Old Style", Georgia, serif;
+}
+
+.moons {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 24px 48px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.page a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.page a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Header */
+
+.header {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+.figure {
+  margin: 0;
+}
+
+.portrait {
+  width: 120px;
+  height: 120px;
+  margin: 15px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.caption b {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.touchHint {
+  display: none;
+}
+
+@media (hover: none) {
+  .hoverHint {
+    display: none;
+  }
+  .touchHint {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption {
+    display: none;
+  }
+}
+
+.intro {
+  padding-top: 18px;
+}
+
+.name {
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.role {
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.links button,
+.theme {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--link);
+}
+
+.links button:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.theme {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.theme:hover {
+  color: var(--ink);
+}
+
+/* Sections */
+
+.section {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  margin-top: 30px;
+}
+
+.section h2 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.section p + p {
+  margin-top: 12px;
+}
+
+.interests span {
+  font-style: italic;
+}
+
+.entries {
+  list-style: none;
+}
+
+.entries li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 5px 0;
+}
+
+.what strong,
+.projects strong {
+  font-weight: 600;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.when {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+
+.projects {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: proj;
+}
+
+.projects li {
+  counter-increment: proj;
+  position: relative;
+  padding: 5px 0 5px 34px;
+}
+
+.projects li::before {
+  content: "[" counter(proj) "]";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+
+.tags {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 15.5px;
+}
+
+.refs {
+  white-space: nowrap;
+  font-size: 15.5px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid var(--rule);
+  margin-top: 40px;
+  padding-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 40px 20px 32px;
+    font-size: 16px;
+  }
+
+  .header {
+    grid-template-columns: 1fr auto;
+    gap: 16px 20px;
+  }
+
+  .figure {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 380px;
+  }
+
+  .portrait {
+    width: 96px;
+    height: 96px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .caption {
+    margin-top: 0;
+  }
+
+  .intro {
+    padding-top: 0;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+
+  .theme {
+    margin-top: 6px;
+  }
+
+  .entries li {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .when {
+    font-size: 14px;
+  }
+}

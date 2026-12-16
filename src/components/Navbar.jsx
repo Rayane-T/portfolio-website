@@ -11,8 +11,8 @@ export default function Navbar({ toggleDarkMode, isDarkMode}){
             <Link href="/" className="nav--leftside">RT</Link>
             <div className="nav--rightside">
                 <Link href="/">About</Link>
-                <Link href="/projects">Projects</Link>
-                <Link href="/work">Experience</Link>
+                <Link href="/#projects">Projects</Link>
+                <Link href="/#experience">Experience</Link>
                 {/* <Link href="/blog">Blog</Link>*/}
                 {/*  <Link href="/travel">Travel</Link> */}
                 <button
