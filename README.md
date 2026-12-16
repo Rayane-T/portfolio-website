@@ -1,20 +1,15 @@
-## Portfolio V1.2
+# rayanetayache.com
 
-## TODO : 
+A plain, one-page academic homepage built with Next.js. All content lives in
+`src/data/` (`profile.js`, `cards.js`, `bucketlist.js`).
 
-- Blog Page
-- Improve Mobile UI/UX
-- (Optionnal) re-think a project showcase page
+The only animation is a small rubber ball (`src/components/BouncyBall.jsx`). It drops
+onto the name when the page loads, bounces off the window edges and off any element
+marked `data-solid`, and can be picked up and thrown with the mouse or a finger. Hard
+hits make it wince and nudge the block it hit. With reduced motion turned on it starts
+at rest in the corner.
 
-## DONE :
-
-- (Optionnal) Dark Mode 
-
-
-## Portfolio V1.0
-
-### Problems :
-
-- Footer that is moving with the length of the window
-- Website changing with the display size
-- GH and Linkedin not loading with the cards below them
+```bash
+npm install
+npm run dev
+```
