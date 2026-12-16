@@ -6,8 +6,6 @@
   --muted: #6b6a66;
   --rule: #e4e2dc;
   --link: #1f4e8c;
-  --ball: #e2492f;
-  --ball-dark: #b8321c;
   color-scheme: light dark;
 }
 
@@ -18,8 +16,6 @@
     --muted: #9c9a94;
     --rule: #2e2d2a;
     --link: #8db4ec;
-    --ball: #f0603f;
-    --ball-dark: #c0412a;
   }
 }
 
@@ -75,12 +71,6 @@ a:focus-visible,
   max-width: 720px;
   margin: 0 auto;
   padding: 72px 24px 96px;
-}
-
-/* inline elements the ball bounces on need a box to wobble */
-h1 span[data-solid],
-h2 span[data-solid] {
-  display: inline-block;
 }
 
 /* header */
@@ -240,84 +230,6 @@ p {
   color: var(--text);
 }
 
-/* the ball */
-.ball {
-  --r: 18px;
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  z-index: 50;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  will-change: transform;
-  transform: translate(-200px, -200px);
-}
-
-.ball.is-held {
-  cursor: grabbing;
-}
-
-.ball-face {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #ff9b80 0, var(--ball) 42%, var(--ball-dark) 100%);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-}
-
-.eye {
-  position: absolute;
-  top: 30%;
-  width: 30%;
-  height: 30%;
-  border-radius: 50%;
-  background: #fff;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.eye:first-child {
-  left: 18%;
-}
-
-.eye:last-child {
-  right: 18%;
-}
-
-.pupil {
-  width: 50%;
-  height: 50%;
-  border-radius: 50%;
-  background: #1d1d1b;
-}
-
-/* after a hard hit the eyes squeeze shut: > < */
-.ball.is-wincing .eye {
-  background: transparent;
-  overflow: visible;
-}
-
-.ball.is-wincing .pupil {
-  width: 100%;
-  height: 2px;
-  border-radius: 1px;
-  background: #1d1d1b;
-  transform: none !important;
-}
-
-.ball.is-wincing .eye:first-child .pupil {
-  rotate: 25deg;
-}
-
-.ball.is-wincing .eye:last-child .pupil {
-  rotate: -25deg;
-}
-
 @media (max-width: 600px) {
   body {
     font-size: 17px;
@@ -353,8 +265,265 @@ p {
   }
 }
 
+/* Figure 1: next-token sampling */
+.lm {
+  margin: 26px 0 8px;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --accent: #b4532a;
+  --fill: #c9c5bb;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lm {
+    --accent: #f08a5d;
+    --fill: #4a4843;
+  }
+}
+
+.lm-panel {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 18px 20px 16px;
+}
+
+.lm-out {
+  min-height: 3.2em;
+  margin: 0 0 8px;
+  font-style: italic;
+  font-size: 17.5px;
+  line-height: 1.6;
+}
+
+.lm-prompt {
+  font-family: var(--mono);
+  font-style: normal;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.lm-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: lm-blink 1s steps(1) infinite;
+}
+
+.lm-caret.is-still {
+  animation: none;
+  opacity: 0.5;
+}
+
+@keyframes lm-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.lm-dist-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.lm-dist-head span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lm-dist-head span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lm-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-height: calc(6 * 24px);
+}
+
+.lm-row {
+  display: grid;
+  grid-template-columns: 9.5em 1fr 6.5em;
+  align-items: center;
+  gap: 10px;
+  height: 24px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.lm-row.is-tail {
+  border-top: 1px dashed var(--rule);
+}
+
+.lm-tok {
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lm-track {
+  height: 10px;
+}
+
+.lm-fill {
+  display: block;
+  height: 100%;
+  background: var(--fill);
+  border-radius: 1px;
+  transition: width 0.35s ease, background-color 0.2s;
+}
+
+.lm-p {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lm-rank {
+  font-size: 11px;
+}
+
+.lm-row.is-chosen .lm-tok {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.lm-row.is-chosen .lm-fill {
+  background: var(--accent);
+}
+
+.lm-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.lm-dial {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+  max-width: 360px;
+}
+
+.lm-regime {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.lm-dial input {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 4px 0 0;
+}
+
+.lm-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.lm-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.lm-buttons button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.lm-buttons button:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.lm-buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.lm-buttons button:focus-visible,
+.lm-dial input:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.lm figcaption {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.lm figcaption b {
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .lm-panel {
+    padding: 14px 14px 12px;
+  }
+
+  .lm-row {
+    grid-template-columns: 7em 1fr 4.6em;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .lm-rank {
+    display: none;
+  }
+
+  .lm-dist-head {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .lm-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lm-dial {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-fill {
+    transition: none;
+  }
+
+  .lm-caret {
+    animation: none;
+  }
+}
+
 @media print {
-  .ball {
+  .lm-controls {
     display: none;
   }
 }

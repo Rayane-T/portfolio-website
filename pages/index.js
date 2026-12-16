@@ -2,9 +2,9 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import portrait from "../src/image/aWGznyT0.jpeg";
-import BouncyBall from "../src/components/BouncyBall";
 import { profile, education, certifications, pastimes } from "../src/data/profile";
 import { projectCards, workCards, leadershipCards } from "../src/data/cards";
+import NextToken from "../src/components/NextToken";
 import { openContactEmail } from "../src/utils/contact";
 
 const research = workCards.filter((w) =>
@@ -15,9 +15,7 @@ const otherWork = workCards.filter((w) => !research.includes(w));
 function Section({ id, title, children }) {
   return (
     <section id={id} className="section">
-      <h2>
-        <span data-solid>{title}</span>
-      </h2>
+      <h2>{title}</h2>
       {children}
     </section>
   );
@@ -25,7 +23,7 @@ function Section({ id, title, children }) {
 
 function Entry({ title, href, meta, period, children }) {
   return (
-    <li className="entry" data-solid>
+    <li className="entry">
       <div className="entry-head">
         <span className="entry-title">
           {href ? (
@@ -57,7 +55,6 @@ export default function Home() {
         />
       </Head>
 
-      <BouncyBall />
 
       <main className="page">
         <header className="header">
@@ -68,15 +65,11 @@ export default function Home() {
             width={132}
             height={132}
             priority
-            data-solid
+           
           />
           <div className="header-text">
-            <h1>
-              <span data-solid data-ball-start>
-                {profile.name}
-              </span>
-            </h1>
-            <p className="role" data-solid>
+            <h1>{profile.name}</h1>
+            <p className="role">
               {profile.role}
               <br />
               {profile.current.text}{" "}
@@ -84,7 +77,7 @@ export default function Home() {
                 {profile.current.lab}
               </a>
             </p>
-            <p className="links" data-solid>
+            <p className="links">
               <button type="button" className="linklike" onClick={openContactEmail}>
                 Email
               </button>
@@ -101,7 +94,7 @@ export default function Home() {
         </header>
 
         <Section id="about" title="About">
-          <p data-solid>
+          <p>
             I&rsquo;m a first-year Master&rsquo;s student in Data Science at the{" "}
             <a href="https://en.unistra.fr/" target="_blank" rel="noreferrer">
               University of Strasbourg
@@ -114,7 +107,7 @@ export default function Home() {
             until May 2026. Before that I interned as an ML researcher at the CNRS and spent
             a semester on exchange at the Indian Institute of Technology, Bombay.
           </p>
-          <p data-solid>
+          <p>
             I&rsquo;m open to chat about research, internship and fellowship opportunities. Feel
             free to{" "}
             <button type="button" className="linklike" onClick={openContactEmail}>
@@ -126,9 +119,10 @@ export default function Home() {
             </a>
             .
           </p>
-          <p className="interests" data-solid>
+          <p className="interests">
             <span className="label">Interests:</span> {profile.interests.join(" · ")}
           </p>
+          <NextToken />
         </Section>
 
         <Section id="research" title="Research">
@@ -198,13 +192,13 @@ export default function Home() {
         </Section>
 
         <Section id="misc" title="Miscellaneous">
-          <p data-solid>
+          <p>
             {pastimes} I also keep a <Link href="/bucketlist">bucket list</Link>; recommendations
             are welcome.
           </p>
         </Section>
 
-        <footer className="footer" data-solid>
+        <footer className="footer">
           <p>
             &copy; 2026 Rayane Tayache &middot;{" "}
             <a href={links.github + "/portfolio-website"} target="_blank" rel="noreferrer">
@@ -212,8 +206,8 @@ export default function Home() {
             </a>
           </p>
           <p className="footnote">
-            The red ball obeys Newtonian mechanics, approximately. You can pick it up and
-            throw it.
+            Everything outside Figure 1 was written by a human. Figure 1 was trained on it
+            anyway.
           </p>
         </footer>
       </main>
