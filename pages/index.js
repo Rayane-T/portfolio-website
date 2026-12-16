@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
-import Bobblehead from "../src/components/Bobblehead";
+import OverfitFigure from "../src/components/OverfitFigure";
 import Footer from "../src/components/Footer";
 import { projectCards, workCards, leadershipCards } from "../src/data/cards";
 import { certifications, education, interests, pastimes, projectAreas } from "../src/data/profile";
@@ -71,7 +71,7 @@ export default function Home() {
             </p>
           </div>
 
-          <Bobblehead />
+          <OverfitFigure />
         </header>
 
         <section id="research">

@@ -4,9 +4,8 @@
   --muted: #6b6b66;
   --rule: #e4e3de;
   --link: #1f4e9c;
-  --spring: #8a8a84;
-  --plinth: #2b2a28;
-  --plinth-fg: #f1efe8;
+  --accent: #b5452b;
+  --wild: #c4201b;
   color-scheme: light dark;
 }
 
@@ -17,9 +16,8 @@
     --muted: #9a988f;
     --rule: #2e2d2a;
     --link: #8fb4f0;
-    --spring: #8a8880;
-    --plinth: #e8e6e0;
-    --plinth-fg: #161615;
+    --accent: #e98a6c;
+    --wild: #ff6b5e;
   }
 }
 
@@ -121,10 +119,10 @@ section {
   color: var(--muted);
 }
 
-/* Intro: text + bobblehead */
+/* Intro: text + figure */
 .intro {
   display: grid;
-  grid-template-columns: 1fr 220px;
+  grid-template-columns: 1fr 280px;
   grid-template-areas:
     "head fig"
     "body fig";
@@ -141,7 +139,7 @@ section {
   grid-area: body;
 }
 
-.intro .bobble {
+.intro .overfit {
   grid-area: fig;
 }
 
@@ -180,79 +178,144 @@ ul.dated li {
   white-space: nowrap;
 }
 
-/* Bobblehead */
-.bobble {
-  margin: 8px 0 0;
-}
-
-.bobble-box {
-  position: relative;
+/* Fig. 1: overfitting */
+.overfit {
+  margin: 6px 0 0;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.bobble-spring {
-  position: absolute;
-  inset: 0;
+.overfit svg {
+  display: block;
+  width: 100%;
+  height: auto;
   overflow: visible;
-  pointer-events: none;
-  z-index: 1;
 }
 
-.bobble-spring path {
+.overfit-frame {
   fill: none;
-  stroke: var(--spring);
-  stroke-width: 3;
+  stroke: var(--rule);
+}
+
+.overfit-truth {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: 0.7;
+}
+
+.overfit-fit {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
-.bobble-body {
-  position: absolute;
-  background-repeat: no-repeat;
-  border-radius: 38px 38px 4px 4px;
-  z-index: 0;
+.overfit-plot.is-wild .overfit-fit {
+  stroke: var(--wild);
 }
 
-.bobble-plinth {
-  position: absolute;
-  height: 26px;
-  background: var(--plinth);
-  color: var(--plinth-fg);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-align: center;
-  line-height: 26px;
-  border-radius: 3px;
-  white-space: nowrap;
+.overfit-train {
+  fill: var(--fg);
+  pointer-events: none;
+  transition: r 0.12s;
 }
 
-.bobble-head {
-  position: absolute;
-  left: 0;
-  top: 0;
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+.overfit-test {
+  fill: var(--bg);
+  stroke: var(--muted);
+  stroke-width: 1.3;
+}
+
+.overfit-hit {
+  fill: transparent;
   cursor: grab;
   touch-action: none;
-  z-index: 2;
-  will-change: transform;
+  outline: none;
 }
 
-.bobble-head.is-grabbed {
+.overfit-hit:hover + .overfit-train {
+  r: 5.5;
+}
+
+.overfit-hit:focus-visible {
+  stroke: var(--link);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.overfit-hit.is-grabbed {
   cursor: grabbing;
 }
 
-.bobble figcaption {
+.overfit-slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.overfit-slider > span {
+  white-space: nowrap;
+  min-width: 5.6em;
+}
+
+.overfit-slider input {
+  flex: 1;
+  accent-color: var(--accent);
+  min-width: 0;
+}
+
+.overfit-err text {
+  font-size: 9px;
+  fill: var(--muted);
+  font-style: italic;
+}
+
+.overfit-axis {
+  stroke: var(--rule);
+}
+
+.overfit-now {
+  stroke: var(--rule);
+  stroke-dasharray: 2 2;
+}
+
+.overfit-err-train,
+.overfit-err-test {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.overfit-err-train {
+  stroke: var(--fg);
+}
+
+.overfit-err-test {
+  stroke: var(--accent);
+  stroke-dasharray: 4 3;
+}
+
+.overfit-dot-train {
+  fill: var(--fg);
+}
+
+.overfit-dot-test {
+  fill: var(--accent);
+}
+
+.overfit figcaption {
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--muted);
-  margin-top: 10px;
-  max-width: 220px;
+  margin-top: 8px;
 }
 
-.bobble-count {
+.num {
   font-variant-numeric: tabular-nums;
 }
 
@@ -303,13 +366,11 @@ ul.dated li {
     margin-bottom: 0;
   }
 
-  .intro .bobble {
+  .intro .overfit {
+    width: 100%;
+    max-width: 420px;
     justify-self: center;
-    margin: -12px 0 24px;
-  }
-
-  .bobble figcaption {
-    text-align: center;
+    margin: 18px 0 24px;
   }
 
   ul.dated li {
