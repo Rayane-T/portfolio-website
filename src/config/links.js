@@ -1,7 +1,12 @@
-export const RESUME_URL = "https://drive.google.com/file/d/resume/view?usp=sharing";
+// CV served from /public. Replace public/resume.pdf (or point this at a hosted copy) to update it.
+export const RESUME_URL = "/resume.pdf";
 
-const match = RESUME_URL.match(/\/d\/([^/]+)/);
-
-export const RESUME_EMBED_URL = match
-	? `https://drive.google.com/file/d/${match[1]}/preview`
-	: "";
+export const LINKS = {
+  github: "https://github.com/Rayane-T",
+  linkedin: "https://www.linkedin.com/in/rayanetayache/",
+  medium: "https://medium.com/@rayane.tayache",
+  instagram: "https://www.instagram.com/flemzzer/",
+  calendly: "https://calendly.com/rayane-tayache/30min",
+  icube: "https://icube.unistra.fr",
+  unistra: "https://en.unistra.fr/",
+};
