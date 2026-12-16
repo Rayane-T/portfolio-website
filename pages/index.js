@@ -5,7 +5,7 @@ export default function Home(props) {
   return (
     <>
       <Head>
-        <title>Home | Rayane Tayache</title>
+        <title>Rayane Tayache · NLP research &amp; data science</title>
       </Head>
       <HomePage {...props} />
     </>

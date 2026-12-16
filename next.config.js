@@ -1,14 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
+    // The site is now a single page; old routes land on their section.
+    // (Matching is case-insensitive, so /Projects is covered too.)
     return [
-      { source: "/Projects", destination: "/projects", permanent: true },
-      { source: "/Work", destination: "/work", permanent: true },
-      { source: "/Resume", destination: "/resume", permanent: true },
-      { source: "/Leadership", destination: "/leadership", permanent: true },
-      { source: "/BucketList", destination: "/bucketlist", permanent: true },
-      { source: "/Blog", destination: "/blog", permanent: true },
-      { source: "/Travel", destination: "/travel", permanent: true },
+      { source: "/projects", destination: "/#projects", permanent: false },
+      { source: "/work", destination: "/#research", permanent: false },
+      { source: "/leadership", destination: "/#leadership", permanent: false },
+      { source: "/:p(blog|travel)", destination: "/", permanent: false },
     ];
   },
 };
