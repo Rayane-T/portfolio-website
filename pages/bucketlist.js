@@ -1,13 +1,37 @@
 import Head from "next/head";
-import BucketListPage from "../src/Pages/BucketList";
+import Link from "next/link";
+import { bucketList } from "../src/data/bucketlist";
 
-export default function BucketList(props) {
+const MARK = { yes: "✓", no: "✗", ongoing: "~" };
+
+export default function BucketList() {
   return (
     <>
       <Head>
         <title>List 100 | Rayane Tayache</title>
       </Head>
-      <BucketListPage {...props} />
+      <main className="page">
+        <p className="back">
+          <Link href="/">&larr; Rayane Tayache</Link>
+        </p>
+        <h1>
+          <span>List 100</span>
+        </h1>
+        <p>
+          Things I want to do before I die. Please let me know if you have any recommendation.
+          Progress as of Apr 8, 2023: 4.25/65.
+        </p>
+        <ol className="bucket">
+          {bucketList.map((item) => (
+            <li key={item.text} className={`bucket-${item.done}`}>
+              <span className="bucket-mark" aria-label={item.done === "yes" ? "done" : item.done === "ongoing" ? "ongoing" : "not yet"}>
+                {MARK[item.done]}
+              </span>{" "}
+              {item.text}
+            </li>
+          ))}
+        </ol>
+      </main>
     </>
   );
 }

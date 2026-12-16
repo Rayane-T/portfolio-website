@@ -1,15 +1,20 @@
 /** @type {import('next').NextConfig} */
+// The old site had separate pages; they now live as sections of the home page.
+// Next.js matches these case-insensitively, so /Projects is covered too.
 const nextConfig = {
   async redirects() {
     return [
-      { source: "/Projects", destination: "/projects", permanent: true },
-      { source: "/Work", destination: "/work", permanent: true },
-      { source: "/Resume", destination: "/resume", permanent: true },
-      { source: "/Leadership", destination: "/leadership", permanent: true },
-      { source: "/BucketList", destination: "/bucketlist", permanent: true },
-      { source: "/Blog", destination: "/blog", permanent: true },
-      { source: "/Travel", destination: "/travel", permanent: true },
+      { source: "/projects", destination: "/#projects", permanent: false },
+      { source: "/work", destination: "/#research", permanent: false },
+      { source: "/leadership", destination: "/#service", permanent: false },
+      { source: "/blog", destination: "/", permanent: false },
+      { source: "/travel", destination: "/", permanent: false },
+      { source: "/resume", destination: "/resume.pdf", permanent: false },
     ];
+  },
+  // Rewrites run after real pages, so this only catches the old capitalised link.
+  async rewrites() {
+    return [{ source: "/BucketList", destination: "/bucketlist" }];
   },
 };
 
