@@ -1,42 +1,24 @@
-import React from "react"
-import Navbar from "../components/Navbar.jsx"
-import Contact from "../components/Contact.jsx"
-import { RESUME_URL, RESUME_EMBED_URL } from "../config/links"
+import Shell from "../organic/Shell";
+import { RESUME_URL, RESUME_EMBED_URL } from "../config/links";
 
-export default function Resume({ isDarkMode, toggleDarkMode }){
-    return(
-        <div>
-        <Navbar toggleDarkMode={toggleDarkMode} isDarkMode={isDarkMode}/>
-            <div className="resume--container">
-                <center>
-                    <h2>Resume</h2>
-                    <p style={{ marginTop: "12px" }}>Open the latest version hosted on Google Drive.</p>
-                    {RESUME_EMBED_URL ? (
-                        <div className="resume-preview-wrapper">
-                            <iframe
-                                title="Resume Preview"
-                                src={RESUME_EMBED_URL}
-                                className="resume-preview"
-                                allow="autoplay"
-                            />
-                        </div>
-                    ) : (
-                        <p style={{ marginTop: "12px" }}>
-                            Add your Google Drive file id in src/config/links.js to enable preview.
-                        </p>
-                    )}
-                    <a
-                        href={RESUME_URL}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="download-button"
-                        style={{ marginTop: "16px" }}
-                    >
-                        Open Resume
-                    </a>
-                </center>
-            </div>
-            <Contact/>
+export default function Resume({ isDarkMode, toggleDarkMode }) {
+  return (
+    <Shell isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} home={false}>
+      <section className="section page-head">
+        <p className="eyebrow">Curriculum vitae</p>
+        <h1 className="display display-sm">Resume</h1>
+        <p className="hero-lede">Open the latest version hosted on Google Drive.</p>
+        <div className="hero-actions">
+          <a href={RESUME_URL} target="_blank" rel="noreferrer" className="btn btn-solid">Open resume</a>
         </div>
-    )
+      </section>
+      {RESUME_EMBED_URL && (
+        <section className="section">
+          <div className="resume-frame">
+            <iframe title="Resume preview" src={RESUME_EMBED_URL} allow="autoplay" />
+          </div>
+        </section>
+      )}
+    </Shell>
+  );
 }
