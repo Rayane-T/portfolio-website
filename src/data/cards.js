@@ -1,6 +1,7 @@
 export const projectCards = [
   {
     title: "DL Stock Prediction",
+    area: "ml",
     description:
       "Deep learning project focused on stock prediction modeling and evaluation.",
     href: "https://git.unistra.fr/rmouchonnet/dl-stock-prediction/",
@@ -8,6 +9,7 @@ export const projectCards = [
   },
   {
     title: "LLM-Based Battery Datasheet",
+    area: "ml",
     description:
       "Information extraction pipeline using LLMs for battery datasheet understanding.",
     href: "https://git.unistra.fr/tayache/llm-based-battery-datasheet-information",
@@ -15,6 +17,7 @@ export const projectCards = [
   },
   {
     title: "Scaling LLM Workloads on Multi-Core Clusters",
+    area: "systems",
     description:
       "Optimized LLM performance through distributed computing across multi-core clusters.",
     href: "https://github.com/Rayane-T",
@@ -22,6 +25,7 @@ export const projectCards = [
   },
   {
     title: "Early detection of credit default of companies",
+    area: "ml",
     description:
       "Using data.gouv.fr datasets, we applied undersampling and SMOTE techniques to address class imbalance, and trained an XGBoost model.",
     href: "https://git.unistra.fr/tayache/ml_prediction_defaillance",
@@ -29,6 +33,7 @@ export const projectCards = [
   },
   {
     title: "SigmaZero",
+    area: "ml",
     description:
       "Implementation of AlphaZero completed for the CS337 course project.",
     href: "https://github.com/prerak-123/SigmaZero",
@@ -36,6 +41,7 @@ export const projectCards = [
   },
   {
     title: "Statistical Language Compiler",
+    area: "systems",
     description:
       "Compiler for the language AFSTAT.",
     href: "https://git.unistra.fr/zaied/compilation",
@@ -43,6 +49,7 @@ export const projectCards = [
   },
   {
     title: "P2P Network Simulation",
+    area: "systems",
     description:
       "Simulation project for peer-to-peer networking behavior and protocols.",
     href: "https://github.com/ariel-waisburg/p2p-network-simulator",
@@ -50,6 +57,7 @@ export const projectCards = [
   },
   {
     title: "42 Berlin Piscine",
+    area: "systems",
     description:
       "Exercises and projects completed during the 42 Berlin Piscine.",
     href: "https://github.com/Rayane-T/42b-piscine",
@@ -57,6 +65,7 @@ export const projectCards = [
   },
   {
     title: "Track",
+    area: "software",
     description:
       "Fullstack expense tracker application that enables collaboration when budgeting.",
     href: "https://github.com/Rayane-T/Track",
@@ -65,6 +74,7 @@ export const projectCards = [
   },
   {
     title: "RidOf",
+    area: "software",
     description:
       "Educational fullstack app to simplify recycling decisions in daily life.",
     href: "https://github.com/Rayane-T/RidOf_UI",
@@ -73,6 +83,7 @@ export const projectCards = [
   },
   {
     title: "Portfolio",
+    area: "software",
     description: "Personal portfolio website.",
     href: "https://github.com/Rayane-T/portfolio-website",
     external: "https://rayanetayache.com",
@@ -80,6 +91,7 @@ export const projectCards = [
   },
   {
     title: "Integer Interpreter",
+    area: "systems",
     description:
       "Parses integer values and prints their alphabetical form in terminal output.",
     href: "https://github.com/Rayane-T/Integer-Interpreter",
@@ -87,12 +99,14 @@ export const projectCards = [
   },
   {
     title: "Sky-Scraper Solver",
+    area: "systems",
     description: "Backtracking algorithm to solve the sky-scraper puzzle.",
     href: "https://github.com/Rayane-T/Sky-scrapper-Solver",
     tags: ["C"],
   },
   {
     title: "A* Path Finding",
+    area: "systems",
     description: "Interface and visualization for A* path-finding experiments.",
     href: "https://github.com/Rayane-T",
     tags: ["Python", "NumPy", "Matplotlib"],
