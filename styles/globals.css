@@ -77,12 +77,6 @@ a:focus-visible,
   padding: 72px 24px 96px;
 }
 
-/* inline elements the ball bounces on need a box to wobble */
-h1 span[data-solid],
-h2 span[data-solid] {
-  display: inline-block;
-}
-
 /* header */
 .header {
   display: flex;
@@ -240,82 +234,53 @@ p {
   color: var(--text);
 }
 
-/* the ball */
-.ball {
-  --r: 18px;
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  z-index: 50;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  will-change: transform;
-  transform: translate(-200px, -200px);
+/* Figure 1 */
+.figure {
+  margin: 0 0 8px;
 }
 
-.ball.is-held {
-  cursor: grabbing;
-}
-
-.ball-face {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #ff9b80 0, var(--ball) 42%, var(--ball-dark) 100%);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-}
-
-.eye {
-  position: absolute;
-  top: 30%;
-  width: 30%;
-  height: 30%;
-  border-radius: 50%;
-  background: #fff;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.eye:first-child {
-  left: 18%;
-}
-
-.eye:last-child {
-  right: 18%;
-}
-
-.pupil {
-  width: 50%;
-  height: 50%;
-  border-radius: 50%;
-  background: #1d1d1b;
-}
-
-/* after a hard hit the eyes squeeze shut: > < */
-.ball.is-wincing .eye {
-  background: transparent;
-  overflow: visible;
-}
-
-.ball.is-wincing .pupil {
+.figure-plot canvas {
+  display: block;
   width: 100%;
-  height: 2px;
-  border-radius: 1px;
-  background: #1d1d1b;
-  transform: none !important;
+  cursor: crosshair;
+  touch-action: manipulation;
+  border-radius: 2px;
 }
 
-.ball.is-wincing .eye:first-child .pupil {
-  rotate: 25deg;
+.figure-plot canvas:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
 }
 
-.ball.is-wincing .eye:last-child .pupil {
-  rotate: -25deg;
+.figure-controls {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.figure-controls .linklike.is-active {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.figure figcaption {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.fig-num {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.readout {
+  display: block;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
 }
 
 @media (max-width: 600px) {
@@ -354,7 +319,7 @@ p {
 }
 
 @media print {
-  .ball {
+  .figure-controls {
     display: none;
   }
 }
